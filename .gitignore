@@ -1,0 +1,28 @@
+# Dependensi & hasil build
+node_modules
+dist
+dist-ssr
+*.local
+
+# Hasil alat pembuat aset (tools/)
+tools/output
+
+# Rahasia & berkas APK
+.env
+.env.*
+*.apk
+*.aab
+
+# Log
+logs
+*.log
+npm-debug.log*
+
+# Editor & sistem
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.suo
+*.sw?

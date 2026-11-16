@@ -1,0 +1,206 @@
+/* 8. KOMPONEN BERANDA */
+.hero-beranda {
+  text-align: center;
+  padding: 24px 16px 20px;
+  background: linear-gradient(180deg, rgba(74, 47, 192, 0.6) 0%, rgba(46, 28, 128, 0.2) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-beranda::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 100px;
+  background: radial-gradient(ellipse, rgba(255, 210, 63, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cyan-neon);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.hero-judul {
+  font-size: clamp(1.4rem, 4.5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-main);
+  margin-bottom: 10px;
+  text-wrap: balance;
+}
+
+.hero-deskripsi {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto 20px;
+}
+
+.hero-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn-primer {
+  background: linear-gradient(135deg, var(--cyan-neon) 0%, #ffb703 100%);
+  color: #1b0f4d;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  box-shadow: 0 0 16px rgba(255, 210, 63, 0.35);
+}
+
+.btn-sekunder {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.btn-sekunder:hover {
+  border-color: var(--cyan-neon);
+  color: var(--cyan-neon);
+}
+
+/* Grid Kartu Beranda */
+.grid-status-beranda {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.kartu-status {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.kartu-status-ikon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background-color: rgba(255, 210, 63, 0.1);
+  border: 1px solid rgba(255, 210, 63, 0.25);
+  color: var(--cyan-neon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kartu-status-ikon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.kartu-status-teks h4 {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.kartu-status-nilai {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+}
+
+/* Menu Cepat Beranda */
+.judul-bagian {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.judul-bagian::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  background-color: var(--cyan-neon);
+  border-radius: 2px;
+}
+
+.grid-pilihan-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.kartu-menu-interaktif {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.kartu-menu-interaktif:hover {
+  border-color: var(--cyan-neon);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 210, 63, 0.12);
+}
+
+.kartu-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kartu-menu-ikon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background-color: rgba(255, 210, 63, 0.12);
+  color: var(--cyan-neon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kartu-menu-judul {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.kartu-menu-deskripsi {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}

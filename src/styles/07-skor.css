@@ -1,0 +1,99 @@
+/* 16. HALAMAN SKOR & PAPAN PERINGKAT */
+.wadah-tab-skor {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  background-color: var(--bg-surface);
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-tab-skor {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  min-height: 44px;
+}
+
+.btn-tab-skor.aktif {
+  background-color: var(--bg-surface-elevated);
+  color: var(--cyan-neon);
+  box-shadow: 0 0 10px rgba(255, 210, 63, 0.15);
+}
+
+.profil-ringkasan-skor {
+  background: linear-gradient(180deg, var(--bg-surface) 0%, rgba(46, 28, 128, 0.6) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 16px;
+}
+
+.total-skor-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.total-skor-angka {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--cyan-neon);
+  font-family: var(--font-mono);
+}
+
+/* Tabel Peringkat Simulasi */
+.tabel-wadah-responsif {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+}
+
+.tabel-peringkat {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.tabel-peringkat th {
+  background-color: var(--bg-surface-elevated);
+  padding: 12px 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tabel-peringkat td {
+  padding: 12px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.baris-pemain-asli {
+  background-color: rgba(255, 210, 63, 0.12) !important;
+  font-weight: 700;
+}
+
+.baris-pemain-asli td {
+  color: var(--cyan-neon);
+}
+
+.medali-rank {
+  font-weight: 800;
+  font-family: var(--font-mono);
+}
+
+.medali-emas { color: #facc15; }
+.medali-perak { color: #cbd5e1; }
+.medali-perunggu { color: #f97316; }

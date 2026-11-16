@@ -1,0 +1,545 @@
+/* 12. HALAMAN MENU SOAL LATIHAN (EASY, NORMAL, HARD) */
+.grid-level-soal {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+@media (min-width: 640px) {
+  .grid-level-soal {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.kartu-level-kuis {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.kartu-level-kuis:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.kartu-level-kuis.level-easy {
+  border-color: rgba(16, 185, 129, 0.3);
+}
+.kartu-level-kuis.level-easy:hover {
+  border-color: var(--green-neon);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.15);
+}
+
+.kartu-level-kuis.level-normal {
+  border-color: rgba(255, 210, 63, 0.3);
+}
+.kartu-level-kuis.level-normal:hover {
+  border-color: var(--cyan-neon);
+  box-shadow: 0 8px 24px rgba(255, 210, 63, 0.15);
+}
+
+.kartu-level-kuis.level-hard {
+  border-color: rgba(239, 68, 68, 0.3);
+}
+.kartu-level-kuis.level-hard:hover {
+  border-color: var(--red-neon);
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.15);
+}
+
+.level-tag {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  align-self: flex-start;
+}
+
+.level-easy .level-tag {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: var(--green-neon);
+}
+
+.level-normal .level-tag {
+  background-color: rgba(255, 210, 63, 0.15);
+  color: var(--cyan-neon);
+}
+
+.level-hard .level-tag {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: var(--red-neon);
+}
+
+.level-nama {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.level-deskripsi {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  min-height: 48px;
+}
+
+.level-info-waktu {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.level-skor-box {
+  background-color: rgba(27, 15, 77, 0.6);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.level-skor-label {
+  color: var(--text-muted);
+}
+
+.level-skor-angka {
+  font-weight: 700;
+  color: var(--cyan-neon);
+  font-family: var(--font-mono);
+}
+
+/* 13. LAYAR KUIS (PENGERJAAN & TIMER) */
+.kuis-wadah {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kuis-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.btn-keluar-kuis {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background-color: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.kuis-info-soal {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+}
+
+/* Timer Hitung Mundur Sistem Date.now() */
+.timer-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--cyan-neon);
+  color: var(--cyan-neon);
+  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+
+.timer-box.timer-kritis {
+  border-color: var(--red-neon);
+  color: var(--red-neon);
+  background-color: rgba(239, 68, 68, 0.15);
+  animation: pulseGlow 1s infinite;
+}
+
+/* Skor Berjalan (Khusus Level Easy) */
+.skor-berjalan-badge {
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  color: var(--gold-neon);
+  font-weight: 700;
+  background-color: rgba(234, 179, 8, 0.1);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+/* Bar Progres Kuis */
+.progres-kuis-wadah {
+  width: 100%;
+  height: 6px;
+  background-color: var(--bg-surface);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progres-kuis-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan-neon), var(--purple-neon));
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* Kartu Soal Kuis */
+.kartu-soal-aktif {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.foto-soal-wadah {
+  width: 100%;
+  max-height: 220px;
+  border-radius: 10px;
+  background-color: #1b0f4d;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.foto-soal-wadah img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.teks-pertanyaan {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* Pilihan Ganda (Opsi A, B, C, D) */
+.daftar-opsi-jawaban {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-opsi-jawaban {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background-color: var(--bg-surface-elevated);
+  border: 1.5px solid var(--border-subtle);
+  color: var(--text-main);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  transition: all 0.15s ease;
+}
+
+.btn-opsi-jawaban:hover:not(:disabled) {
+  border-color: var(--cyan-neon);
+  background-color: rgba(255, 210, 63, 0.08);
+}
+
+.huruf-opsi {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.08);
+  font-weight: 800;
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+}
+
+/* Status Terkunci / Dipilih Pemain */
+.btn-opsi-jawaban.terpilih-pemain {
+  border-color: var(--cyan-neon);
+  background-color: rgba(255, 210, 63, 0.2);
+  box-shadow: 0 0 12px rgba(255, 210, 63, 0.25);
+}
+
+.btn-opsi-jawaban.jawaban-benar {
+  border-color: var(--green-neon) !important;
+  background-color: rgba(16, 185, 129, 0.2) !important;
+  color: #a7f3d0;
+}
+
+.btn-opsi-jawaban.jawaban-salah {
+  border-color: var(--red-neon) !important;
+  background-color: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5;
+}
+
+.btn-opsi-jawaban:disabled {
+  cursor: default;
+}
+
+/* Kotak Umpan Balik Langsung (Khusus Level Easy) */
+.kotak-umpan-balik {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fadeIn 0.3s ease;
+}
+
+.umpan-balik-status {
+  font-weight: 800;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.umpan-balik-status.benar {
+  color: var(--green-neon);
+}
+
+.umpan-balik-status.salah {
+  color: var(--red-neon);
+}
+
+.umpan-balik-penjelasan {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.btn-lanjut-kuis {
+  align-self: flex-end;
+  padding: 10px 18px;
+  background-color: var(--cyan-neon);
+  color: #1b0f4d;
+  font-weight: 700;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+/* Bagian Soal Esai */
+.area-input-esai {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.textarea-esai {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px;
+  border-radius: 10px;
+  background-color: #1b0f4d;
+  border: 1.5px solid var(--border-subtle);
+  color: var(--text-main);
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.textarea-esai:focus {
+  border-color: var(--cyan-neon);
+  box-shadow: 0 0 10px rgba(255, 210, 63, 0.2);
+}
+
+.btn-kirim-esai {
+  align-self: flex-end;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--cyan-neon), #ffb703);
+  color: #1b0f4d;
+  font-weight: 700;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  min-height: 48px;
+}
+
+/* 14. HALAMAN HASIL KUIS */
+.kartu-hasil-kuis {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 28px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.badge-rekor-baru {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  padding: 6px 14px;
+  border-radius: 20px;
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.5);
+  animation: pulseGlow 1.5s infinite;
+}
+
+.skor-angka-besar {
+  font-size: clamp(2.5rem, 8vw, 3.8rem);
+  font-weight: 900;
+  color: var(--cyan-neon);
+  font-family: var(--font-mono);
+  line-height: 1;
+  text-shadow: 0 0 24px rgba(255, 210, 63, 0.4);
+}
+
+.skor-maks-sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.predikat-lencana {
+  font-size: 1.15rem;
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: 8px;
+}
+
+.predikat-master {
+  background-color: rgba(234, 179, 8, 0.15);
+  color: var(--gold-neon);
+  border: 1px solid var(--gold-neon);
+}
+
+.predikat-bagus {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: var(--green-neon);
+  border: 1px solid var(--green-neon);
+}
+
+.predikat-cukup {
+  background-color: rgba(255, 210, 63, 0.15);
+  color: var(--cyan-neon);
+  border: 1px solid var(--cyan-neon);
+}
+
+.predikat-latih {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border: 1px solid var(--red-neon);
+}
+
+.grid-statistik-hasil {
+  width: 100%;
+  max-width: 480px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.stat-item {
+  background-color: var(--bg-surface-elevated);
+  border-radius: 10px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-item span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.stat-item strong {
+  font-size: 1.15rem;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+}
+
+.hasil-grup-tombol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  width: 100%;
+  max-width: 480px;
+  margin-top: 10px;
+}
+
+.hasil-grup-tombol button, .hasil-grup-tombol a {
+  flex: 1;
+  min-width: 140px;
+  min-height: 48px;
+  text-decoration: none;
+}
+
+/* 15. HALAMAN TINJAU JAWABAN */
+.daftar-tinjau-wadah {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kartu-tinjau-item {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tinjau-status-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+.tinjau-benar {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: var(--green-neon);
+}
+
+.tinjau-salah {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: var(--red-neon);
+}
+
+.tinjau-waktu-habis {
+  background-color: rgba(249, 115, 22, 0.15);
+  color: var(--orange-neon);
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Rakit PC Edukasi</string>
+    <string name="title_activity_main">Rakit PC Edukasi</string>
+    <string name="package_name">id.ac.unuha.pti.firdaus.rakitpc</string>
+    <string name="custom_url_scheme">id.ac.unuha.pti.firdaus.rakitpc</string>
+</resources>

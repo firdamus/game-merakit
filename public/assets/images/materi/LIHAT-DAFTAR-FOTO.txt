@@ -1,0 +1,4 @@
+Simpan foto materi dan soal di folder ini.
+Nama berkas harus sama persis dengan yang ada di docs/DAFTAR_FOTO.md
+(ekstensi boleh .jpg, .png, atau .webp).
+Setelah menambah foto, jalankan: npm run foto

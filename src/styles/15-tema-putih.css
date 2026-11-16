@@ -1,0 +1,202 @@
+/* ==========================================================================
+   15. TEMA PUTIH - latar putih bersih + kartu lebih jelas
+   File ini dimuat PALING AKHIR, jadi menimpa tema ungu di 13-tema-permen.css.
+   Untuk kembali ke tema lama: hapus baris @import "./15-tema-putih.css"
+   di index.css.
+   Prinsip kartu: latar solid (bukan transparan), border 2px tegas, bayangan
+   bawah solid, dan teks gelap supaya kontras tinggi di atas putih.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  --bg-deep: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f5f3ff;
+  --bg-card: #ffffff;
+
+  /* Aksen kuning dipakai sebagai TEKS di banyak tempat, jadi di tema putih
+     dibuat emas tua agar terbaca. Kuning terang tetap dipakai untuk tombol. */
+  --cyan-neon: #b45309;
+  --cyan-neon-glow: rgba(180, 83, 9, 0.25);
+  --green-neon: #047857;
+  --purple-neon: #6d28d9;
+  --orange-neon: #c2410c;
+  --red-neon: #dc2626;
+  --gold-neon: #a16207;
+
+  --text-main: #1e1b4b;
+  --text-muted: #4b5563;
+  --text-dim: #6b7280;
+
+  --border-subtle: rgba(91, 63, 209, 0.35);
+  --border-focus: #5b3fd1;
+
+  /* Warna kartu bersama */
+  --kartu-bg: #ffffff;
+  --kartu-border: #5b3fd1;
+  --kartu-bayang: #3a2394;
+}
+
+/* ---------- Latar putih ---------- */
+html { background-color: #ffffff; }
+body {
+  background: #ffffff;
+  background-attachment: scroll;
+  color: var(--text-main);
+}
+body::before { display: none; }
+
+/* ---------- Bar atas & bawah ---------- */
+.poin-navbar { color: #ffd23f; }
+.badge-status-online.offline { color: #ffd2a6; }
+
+#footer-nav {
+  background: #ffffff;
+  border-top: 3px solid #5b3fd1;
+  box-shadow: 0 -4px 14px rgba(58, 35, 148, 0.12);
+}
+.tab-nav { color: #6b7280; }
+.tab-nav.aktif { color: #5b3fd1; }
+
+/* ---------- Kartu: dasar yang lebih jelas ---------- */
+.kartu-status, .kartu-menu-interaktif, .kartu-kategori-materi, .kartu-level-kuis,
+.kartu-langkah-item, .carousel-slide-wadah, .kartu-soal-aktif, .kartu-hasil-kuis,
+.profil-ringkasan-skor, .kuis-topbar, .modal-konten, .kartu-tinjau-item,
+.gm-kartu, .gm-kasus, .gm-misi, .gm-lencana, .gm-urut-item {
+  background: var(--kartu-bg);
+  border: 2px solid var(--kartu-border);
+  border-radius: 20px;
+  box-shadow: 0 4px 0 var(--kartu-bayang), 0 10px 20px rgba(58, 35, 148, 0.12);
+  color: var(--text-main);
+}
+.modal-konten { background: #ffffff; box-shadow: 0 6px 0 var(--kartu-bayang), 0 18px 36px rgba(0, 0, 0, 0.25); }
+.modal-overlay { background-color: rgba(30, 27, 75, 0.55); }
+.btn-tutup-modal:hover { background-color: rgba(91, 63, 209, 0.12); }
+.slider-input-bar { accent-color: #5b3fd1; }
+
+/* Kartu berwarna per posisi: warna pastel SOLID + border & bayangan sewarna */
+.grid-status-beranda > :nth-child(1) { background: #fff4cc; border-color: #d99a00; box-shadow: 0 4px 0 #b37d00, 0 10px 20px rgba(179, 125, 0, 0.15); }
+.grid-status-beranda > :nth-child(2) { background: #dff6ff; border-color: #0891b2; box-shadow: 0 4px 0 #0e6f8a, 0 10px 20px rgba(14, 111, 138, 0.15); }
+.grid-status-beranda > :nth-child(3) { background: #ddf8ea; border-color: #059669; box-shadow: 0 4px 0 #047150, 0 10px 20px rgba(4, 113, 80, 0.15); }
+
+.grid-pilihan-menu > :nth-child(1), .grid-materi-utama > :nth-child(1) { background: #ffe9d6; border-color: #ea6a12; box-shadow: 0 4px 0 #b84e08, 0 10px 20px rgba(184, 78, 8, 0.15); }
+.grid-pilihan-menu > :nth-child(2), .grid-materi-utama > :nth-child(2) { background: #f1e6ff; border-color: #7c3aed; box-shadow: 0 4px 0 #5b21b6, 0 10px 20px rgba(91, 33, 182, 0.15); }
+.grid-pilihan-menu > :nth-child(3), .grid-materi-utama > :nth-child(3) { background: #ddf8ea; border-color: #059669; box-shadow: 0 4px 0 #047150, 0 10px 20px rgba(4, 113, 80, 0.15); }
+.grid-pilihan-menu > :nth-child(4), .grid-materi-utama > :nth-child(4) { background: #ffe3f1; border-color: #db2777; box-shadow: 0 4px 0 #9d174d, 0 10px 20px rgba(157, 23, 77, 0.15); }
+
+.kartu-level-kuis.level-easy { background: #ddf8ea; border-color: #059669; box-shadow: 0 4px 0 #047150, 0 10px 20px rgba(4, 113, 80, 0.15); }
+.kartu-level-kuis.level-normal { background: #fff4cc; border-color: #d99a00; box-shadow: 0 4px 0 #b37d00, 0 10px 20px rgba(179, 125, 0, 0.15); }
+.kartu-level-kuis.level-hard { background: #ffe3e8; border-color: #e11d48; box-shadow: 0 4px 0 #9f1239, 0 10px 20px rgba(159, 18, 57, 0.15); }
+.level-skor-box { background: #ffffff; border: 2px solid rgba(30, 27, 75, 0.2); }
+
+/* Teks di dalam kartu: gelap */
+.kartu-status-nilai, .kartu-menu-judul { color: var(--text-main); }
+.kartu-status-teks h4 { color: var(--text-muted); }
+.kartu-menu-deskripsi, .level-deskripsi { color: #374151; }
+.judul-bagian { color: var(--text-main); }
+.teks-slide-penanda { color: #5b3fd1; }
+.slide-media-box, .langkah-media, .foto-soal-wadah {
+  background-color: #f5f3ff;
+  border: 2px solid #c4b5fd;
+}
+.nomor-langkah-badge { background-color: #ffe9a8; color: #7a3e00; }
+.titik-dot { background-color: #c4b5fd; }
+.progres-kuis-wadah { background-color: #ede9fe; border: 2px solid #c4b5fd; }
+
+/* ---------- Kuis ---------- */
+.btn-opsi-jawaban {
+  background: #ffffff;
+  border: 2px solid #5b3fd1;
+  box-shadow: 0 4px 0 #3a2394;
+  color: var(--text-main);
+}
+.btn-opsi-jawaban:hover:not(:disabled) { background: #f5f3ff; border-color: #d99a00; }
+.btn-opsi-jawaban:active:not(:disabled) { box-shadow: 0 1px 0 #3a2394; }
+.btn-opsi-jawaban.terpilih-pemain { background: #ffd23f; color: #3b1b00; border-color: #3b1b00; box-shadow: 0 4px 0 #b37d00; }
+.btn-opsi-jawaban.jawaban-benar { background: #bff3d9 !important; border-color: #047150 !important; color: #04382a; box-shadow: 0 4px 0 #047150; }
+.btn-opsi-jawaban.jawaban-salah { background: #ffd0d9 !important; border-color: #be123c !important; color: #7f1030; box-shadow: 0 4px 0 #9f1239; }
+.huruf-opsi { background: #ede9fe; color: #3a2394; }
+.kotak-umpan-balik { background: #f5f3ff; border: 2px solid #c4b5fd; }
+.umpan-balik-status.benar { color: #047857; }
+.umpan-balik-status.salah { color: #dc2626; }
+.skor-angka-besar { color: #b45309; text-shadow: none; }
+.stat-item { background: #f5f3ff; border: 2px solid #c4b5fd; }
+.predikat-latih { color: #b91c1c; }
+.kotak-perhatian { background-color: #fef2f2; border: 2px solid #fca5a5; color: #b91c1c; }
+.btn-reset-bahaya { background-color: #fef2f2; border: 2px solid #fca5a5; color: #b91c1c; }
+.btn-reset-bahaya:hover { background-color: #fee2e2; border-color: #dc2626; }
+
+/* ---------- Isian, tabel, skor ---------- */
+input[type="text"], select, textarea, .textarea-esai {
+  background: #ffffff !important;
+  border: 2px solid #5b3fd1 !important;
+  color: var(--text-main) !important;
+}
+input[type="text"]:focus, select:focus, textarea:focus { border-color: #d99a00 !important; }
+.tabel-wadah-responsif { background-color: #ffffff; border: 2px solid #5b3fd1; box-shadow: 0 4px 0 #3a2394; }
+.tabel-peringkat th { background: #ede9fe; color: #3a2394; }
+.tabel-peringkat td { border-top: 1px solid #ddd6fe; color: var(--text-main); }
+.tabel-peringkat tr.baris-pemain-asli { background: #fff1b8; }
+.baris-pemain-asli td { color: #7a3e00; }
+.medali-perak { color: #64748b; }
+.wadah-tab-skor { background: #ede9fe; border: 2px solid #c4b5fd; }
+.btn-tab-skor { color: #3a2394; }
+.total-skor-angka { color: #b45309; }
+.btn-pilih-avatar { background: #f5f3ff; border: 2px solid #c4b5fd; color: var(--text-muted); }
+.btn-pilih-avatar.terpilih { background: #fff3c4; border-color: #d99a00; color: #7a3e00; }
+
+/* ---------- Mini game ---------- */
+.gm-judul { color: var(--text-main); }
+.gm-label { color: #5b3fd1; }
+.gm-bintang-kecil { color: #d97706; }
+.gm-aturan b { color: var(--text-main); }
+.gm-warna-t { color: #7c3aed; }
+.gm-warna-f { color: #db2777; }
+
+.gm-kartu { border-radius: 18px; color: var(--text-main); }
+.gm-kartu:active { box-shadow: 0 1px 0 var(--kartu-bayang); }
+.gm-kartu-teks em { color: #b45309; }
+.gm-kartu-panah { color: #5b3fd1; }
+
+.gm-misi { border-radius: 14px; box-shadow: 0 3px 0 var(--kartu-bayang); }
+.gm-misi.selesai { background: #ddf8ea; border-color: #059669; box-shadow: 0 3px 0 #047150; }
+.gm-misi-teks b { color: #b45309; }
+.gm-misi .gm-progres { background: #e5e1fb; border: 1px solid #c4b5fd; }
+
+.gm-lencana { border-radius: 14px; box-shadow: 0 3px 0 var(--kartu-bayang); }
+.gm-lencana.terkunci { opacity: 0.7; background: #f3f4f6; border-color: #9ca3af; box-shadow: 0 3px 0 #9ca3af; }
+.gm-lencana.terkunci .gm-lencana-ikon { background: #d1d5db; color: #6b7280; --ik-aksen: #9ca3af; }
+
+.gm-chip-info { background: #ffffff; border: 2px solid #5b3fd1; color: var(--text-main); }
+.gm-chip-info b { color: #b45309; }
+.gm-chip-info.salah b { color: #dc2626; }
+.gm-chip-info.kombo { background: #ff8a3d; border-color: #9a3d00; color: #fff; }
+.gm-chip-info.kombo b { color: #fff; }
+.gm-pesan { background: #f5f3ff; border: 2px solid #c4b5fd; color: var(--text-main); }
+.gm-pesan.benar { background: #ddf8ea; border-color: #059669; }
+.gm-pesan.salah { background: #ffe3e8; border-color: #e11d48; }
+
+.gm-tray { background: #f5f3ff; border: 2px solid #c4b5fd; }
+
+.gm-urut-item { border-radius: 14px; box-shadow: 0 3px 0 var(--kartu-bayang); }
+.gm-urut-item.terpilih { background: #fff4cc; border-color: #d99a00; }
+.gm-urut-item.benar { background: #ddf8ea; border-color: #059669; }
+.gm-urut-item.salah { background: #ffe3e8; border-color: #e11d48; }
+.gm-urut-aksi button { background: #ede9fe; color: #3a2394; border: 1px solid #c4b5fd; }
+
+.gm-kasus { border-radius: 18px; }
+.gm-kasus-judul h2 { color: var(--text-main); }
+.gm-kasus-judul svg { color: #0891b2; --ik-aksen: #f5b800; }
+.gm-kasus-gejala { background: #f5f3ff; border: 2px solid #c4b5fd; color: var(--text-main); }
+
+.gm-timerbar { background: #e5e1fb; border: 2px solid #c4b5fd; }
+
+.gm-hasil-bintang { color: #f5a300; text-shadow: none; }
+.gm-hadiah-total { color: #b45309; }
+.gm-hadiah-blok { background: #f5f3ff; border: 2px solid #c4b5fd; }
+.gm-hadiah-blok h3 { color: #5b3fd1; }
+.gm-hadiah-item svg { color: #4a2fb8; --ik-aksen: #f5b800; }
+.gm-hadiah-item b { color: #b45309; }
+
+/* Perbaikan: ikon jam di kartu level sebelumnya tidak punya ukuran (membesar penuh) */
+.level-info-waktu svg { width: 16px; height: 16px; flex-shrink: 0; color: #5b3fd1; }

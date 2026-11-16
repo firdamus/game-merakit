@@ -1,0 +1,51 @@
+/* ==========================================================================
+   20. TAMPILAN ALA ANDROID (Material): bar bawah dengan pil aktif,
+       sentuhan tanpa seleksi teks, scroll tidak memantul
+   ========================================================================== */
+html, body { overscroll-behavior-y: none; }
+button, .tab-nav, .kartu-menu-interaktif, .kartu-kategori-materi, .btn-opsi-jawaban {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+input, textarea { -webkit-user-select: text; user-select: text; }
+
+@media (max-width: 640px) {
+  :root { --footer-height: 60px; }
+
+  #footer-nav {
+    background-color: rgba(42, 26, 117, 0.97);
+    border-top: 1px solid rgba(255, 210, 63, 0.12);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35);
+  }
+  .tab-nav { gap: 3px; font-size: 0.66rem; font-weight: 600; letter-spacing: 0; }
+  .tab-nav svg {
+    width: 56px; height: 30px;
+    padding: 5px 18px;
+    border-radius: 15px;
+    stroke-width: 1.8;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .tab-nav.aktif::after { display: none; }
+  .tab-nav.aktif svg { background-color: rgba(255, 210, 63, 0.2); }
+  .tab-nav.aktif { color: var(--cyan-neon); }
+  .tab-nav:active svg { transform: scale(0.92); }
+
+  /* Kartu lebih bulat dan "timbul" seperti Material */
+  .kartu-status, .kartu-menu-interaktif, .kartu-kategori-materi,
+  .kartu-level-kuis, .kartu-langkah-item, .carousel-slide-wadah,
+  .kartu-soal-aktif, .kartu-hasil-kuis, .profil-ringkasan-skor {
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+  .kartu-status-ikon, .kartu-menu-ikon { border-radius: 12px; }
+  .kartu-menu-ikon svg { width: 20px; height: 20px; }
+  .kartu-status-ikon svg { width: 20px; height: 20px; }
+  .ikon-kategori-materi svg { width: 24px; height: 24px; }
+
+  .btn-primer, .btn-sekunder { border-radius: 24px; }
+  .btn-opsi-jawaban { border-radius: 14px; }
+
+  /* Avatar di navbar & pengaturan */
+  .avatar-nav { width: 36px; height: 36px; }
+  .btn-pilih-avatar .avatar-char { width: 42px; height: 42px; }
+  .avatar-mini { width: 22px; height: 22px; }
+}
