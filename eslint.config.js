@@ -3,9 +3,9 @@ import globals from "globals";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
-  globalIgnores(["dist", "android", "node_modules", "tools/output"]),
+  globalIgnores(["dist", "android", "node_modules", "vendor", "public/build", "storage", "tools/output"]),
   {
-    files: ["src/**/*.js", "vite.config.js", "eslint.config.js"],
+    files: ["resources/js/**/*.js", "vite.config.js", "eslint.config.js"],
     extends: [js.configs.recommended],
     languageOptions: {
       ecmaVersion: "latest",

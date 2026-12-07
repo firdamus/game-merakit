@@ -1,0 +1,372 @@
+/* ==========================================================================
+   19. HALAMAN LOGIN & DAFTAR (SETELAH COVER) + LATAR ANIMASI PESAWAT TEMPUR
+   Desain kartu bersih sesuai referensi dengan kanvas pertempuran udara 60fps.
+   ========================================================================== */
+
+#layar-login {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: radial-gradient(ellipse at 50% 25%, #16304c 0%, #0b1829 58%, #060d18 100%);
+  padding: calc(var(--safe-top, 0px) + 20px) 16px calc(var(--safe-bottom, 0px) + 24px);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s;
+}
+
+#layar-login.tersembunyi {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Kanvas animasi pesawat tempur saling tembak & meledak */
+.auth-kanvas-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.auth-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(7, 17, 30, 0.14) 0%, rgba(4, 10, 20, 0.56) 100%);
+}
+
+/* Pembungkus kartu agar selalu rapi di tengah (scroll halus di layar kecil) */
+.auth-wadah {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 410px;
+  margin: auto;
+  animation: authKartuMasuk 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes authKartuMasuk {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Kartu berwarna gradien lembut (mint-sky-lavender) dengan aksen atas cerah */
+.auth-kartu {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    155deg,
+    rgba(232, 252, 255, 0.95) 0%,
+    rgba(235, 244, 255, 0.94) 52%,
+    rgba(246, 237, 255, 0.95) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 26px;
+  padding: 30px 24px 26px;
+  box-shadow:
+    0 24px 64px rgba(2, 12, 32, 0.56),
+    0 0 28px rgba(56, 189, 248, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(125, 211, 252, 0.65);
+  color: #13353a;
+  font-family: "Nunito", var(--font-system), system-ui, -apple-system, sans-serif;
+  text-align: left;
+}
+
+.auth-kartu::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #06b6d4 0%, #3b82f6 38%, #8b5cf6 72%, #ec4899 100%);
+}
+
+.auth-header {
+  margin-bottom: 18px;
+}
+
+.auth-judul {
+  margin: 0 0 8px;
+  font-family: "Nunito", "Baloo 2", system-ui, sans-serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #0f3a4f 0%, #1d4ed8 55%, #6d28d9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.auth-subjudul {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #46606b;
+  font-weight: 600;
+}
+
+/* Switch Tab Daftar / Masuk berwarna */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 4px;
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.65), rgba(221, 214, 254, 0.65));
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+
+.auth-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #365466;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-tab:hover:not(.aktif) {
+  color: #1d4ed8;
+}
+
+.auth-tab.aktif {
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* Kotak pesan error */
+.auth-error {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.auth-error[hidden] {
+  display: none;
+}
+
+/* Form & Input */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-grup {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.auth-grup[hidden],
+.auth-grid-dua[hidden] {
+  display: none;
+}
+
+.auth-grid-dua {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.auth-label {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #163a4c;
+}
+
+#layar-login .auth-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid #cbdcf0 !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #13354a !important;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#layar-login .auth-select {
+  cursor: pointer;
+}
+
+#layar-login .auth-input::placeholder {
+  color: #8ba0b0;
+  font-weight: 500;
+}
+
+#layar-login .auth-input:focus {
+  border-color: #0ea5e9 !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+}
+
+/* Hilangkan ikon mata bawaan Edge/IE agar tidak dobel */
+#layar-login .auth-input-sandi::-ms-reveal,
+#layar-login .auth-input-sandi::-ms-clear {
+  display: none;
+}
+
+.auth-input-sandi-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+#layar-login .auth-input-sandi {
+  padding-right: 48px;
+}
+
+.auth-btn-mata {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: #5c757a;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.auth-btn-mata:hover {
+  color: #27737a;
+  background: rgba(45, 122, 128, 0.08);
+}
+
+.auth-btn-mata svg {
+  width: 20px;
+  height: 20px;
+}
+
+.auth-ikon-mata .garis-coret {
+  display: none;
+}
+
+.auth-btn-mata.sandi-terlihat .garis-coret {
+  display: inline;
+}
+
+.auth-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #6b8185;
+  font-weight: 600;
+}
+
+.auth-hint[hidden] {
+  display: none;
+}
+
+/* Tombol utama gradien teal-biru-indigo */
+.auth-btn-submit {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 4px;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0d9488 0%, #0284c7 52%, #4f46e5 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.34);
+  transition: filter 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+
+.auth-btn-submit:hover:not(:disabled) {
+  filter: brightness(1.07);
+  box-shadow: 0 12px 28px rgba(79, 70, 229, 0.38);
+}
+
+.auth-btn-submit:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.auth-btn-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* Link "Nanti saja, belajar tanpa akun" */
+.auth-footer-link {
+  text-align: center;
+  margin-top: 2px;
+}
+
+.auth-link-tamu {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #0369a1;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 8px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.auth-link-tamu:hover {
+  color: #4f46e5;
+  background: rgba(59, 130, 246, 0.08);
+}
+
+/* Responsif HP kecil */
+@media (max-width: 420px) {
+  .auth-kartu {
+    padding: 24px 18px 22px;
+    border-radius: 22px;
+  }
+  .auth-judul {
+    font-size: 1.4rem;
+  }
+}

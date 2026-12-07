@@ -1,8 +1,18 @@
 # Dependensi & hasil build
-node_modules
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
 dist
 dist-ssr
 *.local
+composer.phar
+
+# Database lokal & cache PHPUnit
+/database/database.sqlite
+.phpunit.result.cache
 
 # Hasil alat pembuat aset (tools/)
 tools/output
@@ -10,6 +20,7 @@ tools/output
 # Rahasia & berkas APK
 .env
 .env.*
+!.env.example
 *.apk
 *.aab
 

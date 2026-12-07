@@ -1,0 +1,2 @@
+# Letakkan berkas video pembelajaran (.mp4 / .webm) di folder ini.
+# Server Laravel akan mendeteksinya secara otomatis di halaman Materi -> Video Pembelajaran.

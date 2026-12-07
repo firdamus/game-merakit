@@ -9,7 +9,7 @@ if (!fs.existsSync(targetDir)) {
 
 // Template SVG bernuansa teknologi cyberpunk / hardware blueprint
 function createSvg(title, iconType, subtitle = 'KOMPONEN HARDWARE PC') {
-  let iconSvg = '';
+  let iconSvg;
   switch (iconType) {
     case 'cpu':
       iconSvg = `

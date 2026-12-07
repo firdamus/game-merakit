@@ -1,5 +1,5 @@
 {
   "appId": "id.ac.unuha.pti.firdaus.rakitpc",
   "appName": "Rakit PC Edukasi",
-  "webDir": "dist"
+  "webDir": "public/build"
 }

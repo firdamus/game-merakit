@@ -1,0 +1,81 @@
+/* ==========================================================================
+   11. IKON DUA-WARNA TEKNIS, KOTAK IKON TACTILE, DAN AVATAR KARAKTER
+   ========================================================================== */
+svg .ik-f { fill: currentColor; fill-opacity: 0.16; }
+svg .ik-a { fill: var(--ik-aksen, #f59e0b); stroke: none; }
+
+/* Ikon inline pengganti emoji di tombol, judul, dan chip */
+.ik-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.12em;
+  height: 1.12em;
+  vertical-align: -0.17em;
+  flex-shrink: 0;
+}
+.ik-inline svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ik-emas { color: #d97706; --ik-aksen: #f59e0b; }
+.ik-hijau { color: #059669; --ik-aksen: #10b981; }
+.ik-merah { color: #dc2626; --ik-aksen: #ef4444; }
+.ik-biru { color: #0284c7; --ik-aksen: #38bdf8; }
+.ik-ungu { color: #6d28d9; --ik-aksen: #8b5cf6; }
+.ik-oranye { color: #c2410c; --ik-aksen: #f97316; }
+
+/* Kotak ikon: permukaan solid matte dengan garis tegas & bevel halus */
+.kartu-status-ikon,
+.kartu-menu-ikon,
+.ikon-kategori-materi {
+  --ik-aksen: #fef08a;
+  color: #ffffff;
+  background: var(--tile-bg, #2563eb);
+  border: 2px solid var(--tile-rim, #1d4ed8);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.28),
+    0 3px 0 var(--tile-rim, #1d4ed8);
+}
+.kartu-status-ikon svg,
+.kartu-menu-ikon svg,
+.ikon-kategori-materi svg {
+  width: 24px;
+  height: 24px;
+}
+
+.grid-status-beranda > :nth-child(1) .kartu-status-ikon { --tile-bg: #d97706; --tile-rim: #92400e; --ik-aksen: #fef08a; }
+.grid-status-beranda > :nth-child(2) .kartu-status-ikon { --tile-bg: #0284c7; --tile-rim: #075985; --ik-aksen: #bae6fd; }
+.grid-status-beranda > :nth-child(3) .kartu-status-ikon { --tile-bg: #059669; --tile-rim: #065f46; --ik-aksen: #a7f3d0; }
+
+.grid-pilihan-menu > :nth-child(1) .kartu-menu-ikon,
+.grid-materi-utama > :nth-child(1) .ikon-kategori-materi { --tile-bg: #ea580c; --tile-rim: #9a3412; --ik-aksen: #fed7aa; }
+.grid-pilihan-menu > :nth-child(2) .kartu-menu-ikon,
+.grid-materi-utama > :nth-child(2) .ikon-kategori-materi { --tile-bg: #6d28d9; --tile-rim: #4c1d95; --ik-aksen: #ddd6fe; }
+.grid-pilihan-menu > :nth-child(3) .kartu-menu-ikon,
+.grid-materi-utama > :nth-child(3) .ikon-kategori-materi { --tile-bg: #059669; --tile-rim: #065f46; --ik-aksen: #a7f3d0; }
+.grid-pilihan-menu > :nth-child(4) .kartu-menu-ikon,
+.grid-materi-utama > :nth-child(4) .ikon-kategori-materi { --tile-bg: #be185d; --tile-rim: #831843; --ik-aksen: #fbcfe8; }
+.grid-pilihan-menu > :nth-child(5) .kartu-menu-ikon,
+.grid-materi-utama > :nth-child(5) .ikon-kategori-materi { --tile-bg: #dc2626; --tile-rim: #991b1b; --ik-aksen: #fecaca; }
+
+/* Tombol ikon di navbar (pengaturan) */
+.btn-icon-nav { color: #fef08a; }
+.btn-icon-nav svg { --ik-aksen: #38bdf8; }
+
+/* Avatar karakter: bulat penuh */
+.avatar-nav { border-radius: 50%; overflow: hidden; padding: 0; }
+.avatar-char { display: block; width: 100%; height: 100%; }
+.avatar-nav svg.avatar-char { width: 100%; height: 100%; }
+.avatar-mini {
+  width: 26px; height: 26px; flex-shrink: 0;
+  display: inline-flex; border-radius: 50%; overflow: hidden;
+  border: 1.5px solid var(--border-subtle);
+}
+.btn-pilih-avatar .avatar-char { width: 46px; height: 46px; border-radius: 50%; }
+.btn-pilih-avatar.terpilih .avatar-char { box-shadow: 0 0 0 2.5px var(--border-focus, #5b3fd1); }
+.btn-pilih-avatar span { font-weight: 600; }
+
+/* Ikon di tombol utama */
+.btn-primer { --ik-aksen: #0b3b52; }
